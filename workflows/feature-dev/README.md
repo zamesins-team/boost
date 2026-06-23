@@ -1,37 +1,49 @@
+<div align="center">
+
 # Feature Dev
 
-Feature Dev is a structured workflow for building non-trivial product and code
-features with an AI agent.
+**Управляемый сквозной воркфлоу разработки фич**
 
-The workflow asks the agent to:
+<sub>Guided end-to-end feature development workflow</sub>
 
-1. restate the feature request in concrete terms;
-2. inspect the repository and existing conventions;
-3. ask material clarifying questions;
-4. propose architecture options;
-5. implement after approach approval;
-6. review the result for quality, tests, and regressions;
-7. summarize changes and validation.
+</div>
 
-## Adapters
+---
 
-### Codex
+Ведёт агента через осознанную разработку: понять систему до правок, снять
+неоднозначности до дизайна, выбрать архитектуру до реализации, проверить результат
+до итога.
 
-The Codex plugin adapter lives at:
+<sub>Moves the agent deliberately: understand before editing, resolve ambiguity before
+design, choose an architecture before implementing, review before summarizing.</sub>
 
-```text
-codex/plugins/feature-dev
+### Шаги · Steps
+
+1. сформулировать запрос конкретно · restate the request concretely
+2. изучить репозиторий и конвенции · inspect the repo & conventions
+3. задать уточняющие вопросы · ask material clarifying questions
+4. предложить варианты архитектуры · propose architecture options
+5. реализовать после одобрения · implement after approval
+6. ревью качества, тестов, регрессий · review quality, tests, regressions
+7. подвести итог изменений · summarize the changes
+
+### Установка · Install
+
+```bash
+codex plugin marketplace add https://github.com/zamesins-team/boost.git
+codex plugin add feature-dev@boost
 ```
 
-The plugin exposes the `$feature-dev` skill.
-
-Optional Codex custom agents live at:
-
 ```text
-agents/codex/
+Use $feature-dev to build a feature in this project.
 ```
 
-## Provenance
+<sub>Опциональные кастомные агенты Codex — в [agents/codex/](../../agents/codex) · Optional Codex agents live in [agents/codex/](../../agents/codex)</sub>
 
-This workflow is adapted for Codex from Anthropic's Apache-2.0 `feature-dev`
-workflow.
+---
+
+<div align="center"><sub>
+
+License: **Apache-2.0** · Адаптировано из Anthropic <code>feature-dev</code> / Adapted from Anthropic's <code>feature-dev</code>
+
+</sub></div>
