@@ -1,140 +1,130 @@
-# Boost
+<div align="center">
 
-Boost is a catalog of reusable assets for AI-assisted development: workflows,
-plugins, skills, agent profiles, templates, and documentation.
+# ⚡ Boost
 
-The repository is intentionally not tied to one agent runtime. Platform-specific
-packages live under their platform directory, while `catalog.json` describes the
-portable catalog entries.
+**Каталог переиспользуемых ассетов для разработки с ИИ-агентами**
+*Catalog of reusable assets for AI-assisted development*
 
-## Structure
+Плагины · Скиллы · Воркфлоу · Агенты · Шаблоны
 
-```text
-boost/
-├── catalog.json
-├── .agents/plugins/marketplace.json
-├── codex/
-│   └── plugins/
-│       ├── feature-dev/
-│       └── new-vps-setup/
-├── claude/
-│   └── skills/
-│       └── new-vps-setup/
-├── agents/
-│   └── codex/
-├── workflows/
-│   └── feature-dev/
-├── templates/
-└── docs/
-```
+**[Русский](#-русский)** · **[English](#-english)**
 
-## Codex marketplace
+</div>
 
-Codex can install compatible plugins from this repository through the marketplace
-file at `.agents/plugins/marketplace.json`.
+---
 
-Install the marketplace:
+## 🇷🇺 Русский
+
+Boost — это общий каталог: плагины, скиллы, воркфлоу, профили агентов и шаблоны,
+которые можно переиспользовать между проектами. Репозиторий не привязан к одному
+рантайму — платформенные пакеты лежат в папке своей платформы, а `catalog.json`
+служит портативным индексом.
+
+### 📦 Каталог
+
+| Элемент | Что это | Документация |
+|---------|---------|--------------|
+| **Feature Dev** | Управляемый сквозной воркфлоу разработки фич | [→ docs](workflows/feature-dev) |
+| **New VPS Setup** | Настройка и hardening свежего Ubuntu VPS под прод | [→ docs](codex/plugins/new-vps-setup) |
+
+Подробности по каждому элементу (что делает, как ставить, как пользоваться) —
+в его собственном README по ссылке.
+
+### 🚀 Как подключить
+
+**Codex** — через маркетплейс:
 
 ```bash
 codex plugin marketplace add https://github.com/zamesins-team/boost.git
+codex plugin add <name>@boost     # напр. new-vps-setup@boost
 ```
 
-Install the Feature Dev plugin:
-
-```bash
-codex plugin add feature-dev@boost
-codex plugin list
-```
-
-After installation, restart Codex or open a new chat.
-
-Use it in Codex:
-
-```text
-Use $feature-dev to build this feature.
-```
-
-## Current catalog items
-
-### Feature Dev
-
-`feature-dev` is a guided end-to-end feature development workflow. It helps an
-agent move deliberately through discovery, codebase exploration, clarifying
-questions, architecture design, implementation, quality review, and summary.
-
-Codex adapter:
-
-```text
-codex/plugins/feature-dev
-```
-
-Optional Codex custom agents:
-
-```text
-agents/codex/feature-code-explorer.toml
-agents/codex/feature-code-architect.toml
-agents/codex/feature-code-reviewer.toml
-```
-
-Copy optional agents manually if you want Codex to use them outside the plugin:
+**Claude Code** — скопировать нужный скилл в свою папку скиллов:
 
 ```bash
 git clone https://github.com/zamesins-team/boost.git /tmp/boost
-mkdir -p ~/.codex/agents
-cp /tmp/boost/agents/codex/*.toml ~/.codex/agents/
+cp -r /tmp/boost/claude/skills/<name> ~/.claude/skills/<name>
 ```
 
-### New VPS Setup
+После установки перезапусти агента. Точные команды для конкретного элемента — в его README.
 
-`new-vps-setup` turns a fresh Ubuntu VPS into a production-ready server that
-maintains itself, aimed at people doing it for the first time. It covers SSH key
-login (password auth disabled), automatic security updates, UFW, fail2ban,
-optional Docker and nginx + HTTPS via Let's Encrypt, automated restic offsite
-backups with a mandatory restore drill, monitoring, and a maintenance routine —
-with safe-by-default choices instead of expert shortcuts.
-
-Codex plugin (installable via the marketplace):
+### 🗂️ Структура
 
 ```text
-codex/plugins/new-vps-setup
+boost/
+├── catalog.json                  # портативный индекс всех элементов
+├── .agents/plugins/marketplace.json   # точка входа Codex-маркетплейса
+├── codex/      # адаптеры под Codex (плагины, скиллы)
+├── claude/     # адаптеры под Claude Code / кросс-runtime
+├── agents/     # профили агентов
+├── workflows/  # портативные описания воркфлоу
+├── templates/  # шаблоны
+└── docs/       # общая документация
 ```
+
+### ➕ Добавить своё
+
+Конвенции и чеклист — в [docs/contributing.md](docs/contributing.md).
+
+### 📄 Лицензия
+
+Apache-2.0, если в подпапке не указано иное.
+
+---
+
+## 🇬🇧 English
+
+Boost is a shared catalog of plugins, skills, workflows, agent profiles, and
+templates that can be reused across projects. The repository is not tied to a
+single runtime — platform-specific packages live under their platform directory,
+while `catalog.json` is the portable index.
+
+### 📦 Catalog
+
+| Item | What it is | Docs |
+|------|------------|------|
+| **Feature Dev** | Guided end-to-end feature development workflow | [→ docs](workflows/feature-dev) |
+| **New VPS Setup** | Setup & hardening of a fresh Ubuntu VPS for production | [→ docs](codex/plugins/new-vps-setup) |
+
+Per-item details (what it does, how to install, how to use) live in each item's
+own README linked above.
+
+### 🚀 Getting started
+
+**Codex** — via the marketplace:
 
 ```bash
-codex plugin add new-vps-setup@boost
+codex plugin marketplace add https://github.com/zamesins-team/boost.git
+codex plugin add <name>@boost     # e.g. new-vps-setup@boost
 ```
 
-Then use it in Codex:
-
-```text
-Use $new-vps-setup to set up and harden a new Ubuntu VPS for production.
-```
-
-Claude Code / cross-runtime skill (manual copy):
-
-```text
-claude/skills/new-vps-setup
-```
+**Claude Code** — copy the skill into your skills directory:
 
 ```bash
 git clone https://github.com/zamesins-team/boost.git /tmp/boost
-cp -r /tmp/boost/claude/skills/new-vps-setup ~/.claude/skills/new-vps-setup
+cp -r /tmp/boost/claude/skills/<name> ~/.claude/skills/<name>
 ```
 
-## Adding new assets
+Restart the agent afterwards. Exact commands per item are in its README.
 
-Use these conventions:
+### 🗂️ Structure
 
-- Codex plugins: `codex/plugins/<name>/`
-- Codex standalone skills: `codex/skills/<name>/`
-- Other agent adapters: `<platform>/<asset-type>/<name>/`
-- Portable workflow descriptions: `workflows/<name>/`
-- Reusable templates: `templates/<name>/`
+```text
+boost/
+├── catalog.json                  # portable index of all items
+├── .agents/plugins/marketplace.json   # Codex marketplace entrypoint
+├── codex/      # Codex adapters (plugins, skills)
+├── claude/     # Claude Code / cross-runtime adapters
+├── agents/     # agent profiles
+├── workflows/  # portable workflow descriptions
+├── templates/  # templates
+└── docs/       # shared documentation
+```
 
-When adding a Codex plugin, also update:
+### ➕ Adding your own
 
-- `.agents/plugins/marketplace.json`
-- `catalog.json`
+See conventions and the checklist in [docs/contributing.md](docs/contributing.md).
 
-## License
+### 📄 License
 
 Apache-2.0 unless a subdirectory states otherwise.
