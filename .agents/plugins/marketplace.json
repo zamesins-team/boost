@@ -1,0 +1,20 @@
+{
+  "name": "boost",
+  "interface": {
+    "displayName": "Boost"
+  },
+  "plugins": [
+    {
+      "name": "feature-dev",
+      "source": {
+        "source": "local",
+        "path": "./codex/plugins/feature-dev"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

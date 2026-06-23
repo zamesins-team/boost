@@ -1,0 +1,29 @@
+{
+  "name": "feature-dev",
+  "version": "0.1.0",
+  "description": "Guided feature development workflow for Codex with discovery, architecture design, implementation, and quality review.",
+  "author": {
+    "name": "zamesins-team/boost"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "feature-development",
+    "planning",
+    "architecture",
+    "code-review",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Feature Dev",
+    "shortDescription": "Guided feature development workflow",
+    "longDescription": "A Codex adaptation of Anthropic's Feature Development workflow. It guides new feature work through discovery, codebase exploration, clarifying questions, architecture design, implementation, quality review, and summary.",
+    "developerName": "zamesins-team/boost",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": "Use $feature-dev to build a feature in this project."
+  }
+}

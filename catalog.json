@@ -1,0 +1,48 @@
+{
+  "name": "boost",
+  "displayName": "Boost",
+  "description": "Catalog of agent workflows, plugins, skills, agents, templates, and other reusable AI-development assets.",
+  "repository": "https://github.com/zamesins-team/boost",
+  "items": [
+    {
+      "id": "feature-dev",
+      "name": "Feature Dev",
+      "type": "workflow",
+      "summary": "Guided end-to-end feature development workflow with discovery, architecture design, implementation, and quality review.",
+      "license": "Apache-2.0",
+      "status": "available",
+      "adapters": [
+        {
+          "platform": "codex",
+          "kind": "plugin",
+          "path": "codex/plugins/feature-dev",
+          "install": {
+            "marketplace": "boost",
+            "package": "feature-dev@boost"
+          }
+        }
+      ],
+      "related": [
+        {
+          "platform": "codex",
+          "kind": "optional-agent",
+          "path": "agents/codex/feature-code-explorer.toml"
+        },
+        {
+          "platform": "codex",
+          "kind": "optional-agent",
+          "path": "agents/codex/feature-code-architect.toml"
+        },
+        {
+          "platform": "codex",
+          "kind": "optional-agent",
+          "path": "agents/codex/feature-code-reviewer.toml"
+        }
+      ],
+      "source": {
+        "derivedFrom": "Anthropic feature-dev workflow",
+        "previousRepository": "https://github.com/igor-batrakov/codex-feature-dev-plugin"
+      }
+    }
+  ]
+}
