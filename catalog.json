@@ -43,6 +43,34 @@
         "derivedFrom": "Anthropic feature-dev workflow",
         "previousRepository": "https://github.com/igor-batrakov/codex-feature-dev-plugin"
       }
+    },
+    {
+      "id": "new-vps-setup",
+      "name": "New VPS Setup",
+      "type": "skill",
+      "summary": "Step-by-step production setup and hardening of a fresh Ubuntu VPS for beginners: SSH keys, automatic security updates, UFW, fail2ban, Docker, nginx + HTTPS, restic offsite backups with a restore drill, monitoring, and a maintenance routine.",
+      "license": "MIT",
+      "status": "available",
+      "adapters": [
+        {
+          "platform": "codex",
+          "kind": "plugin",
+          "path": "codex/plugins/new-vps-setup",
+          "install": {
+            "marketplace": "boost",
+            "package": "new-vps-setup@boost"
+          }
+        },
+        {
+          "platform": "claude",
+          "kind": "skill",
+          "path": "claude/skills/new-vps-setup"
+        }
+      ],
+      "source": {
+        "derivedFrom": "ubuntu-server-admin skill (non-VPN subset)",
+        "previousRepository": "https://github.com/igor-batrakov/new-vps-setup"
+      }
     }
   ]
 }

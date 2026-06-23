@@ -1,0 +1,32 @@
+{
+  "name": "new-vps-setup",
+  "version": "0.1.0",
+  "description": "Step-by-step production setup and hardening of a fresh Ubuntu VPS for beginners: SSH keys, automatic security updates, UFW, fail2ban, Docker, nginx + HTTPS, restic offsite backups with restore drill, monitoring, and a maintenance routine.",
+  "author": {
+    "name": "zamesins-team/boost"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ubuntu",
+    "vps",
+    "server-hardening",
+    "security",
+    "backups",
+    "devops",
+    "ssh",
+    "fail2ban"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "New VPS Setup",
+    "shortDescription": "Production-ready hardening for a new Ubuntu VPS",
+    "longDescription": "Guides a beginner through turning a fresh Ubuntu VPS into a production-ready server that maintains itself: a non-root sudo user, SSH key login with password auth disabled, fail2ban, UFW, automatic security updates, optional Docker and nginx + HTTPS via Let's Encrypt, automated restic backups to offsite storage with a mandatory restore drill, monitoring, and a regular maintenance checklist. Safe-by-default choices, not expert shortcuts.",
+    "developerName": "zamesins-team/boost",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": "Use $new-vps-setup to set up and harden a new Ubuntu VPS for production."
+  }
+}
