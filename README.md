@@ -15,7 +15,11 @@ boost/
 ├── .agents/plugins/marketplace.json
 ├── codex/
 │   └── plugins/
-│       └── feature-dev/
+│       ├── feature-dev/
+│       └── new-vps-setup/
+├── claude/
+│   └── skills/
+│       └── new-vps-setup/
 ├── agents/
 │   └── codex/
 ├── workflows/
@@ -78,6 +82,42 @@ Copy optional agents manually if you want Codex to use them outside the plugin:
 git clone https://github.com/zamesins-team/boost.git /tmp/boost
 mkdir -p ~/.codex/agents
 cp /tmp/boost/agents/codex/*.toml ~/.codex/agents/
+```
+
+### New VPS Setup
+
+`new-vps-setup` turns a fresh Ubuntu VPS into a production-ready server that
+maintains itself, aimed at people doing it for the first time. It covers SSH key
+login (password auth disabled), automatic security updates, UFW, fail2ban,
+optional Docker and nginx + HTTPS via Let's Encrypt, automated restic offsite
+backups with a mandatory restore drill, monitoring, and a maintenance routine —
+with safe-by-default choices instead of expert shortcuts.
+
+Codex plugin (installable via the marketplace):
+
+```text
+codex/plugins/new-vps-setup
+```
+
+```bash
+codex plugin add new-vps-setup@boost
+```
+
+Then use it in Codex:
+
+```text
+Use $new-vps-setup to set up and harden a new Ubuntu VPS for production.
+```
+
+Claude Code / cross-runtime skill (manual copy):
+
+```text
+claude/skills/new-vps-setup
+```
+
+```bash
+git clone https://github.com/zamesins-team/boost.git /tmp/boost
+cp -r /tmp/boost/claude/skills/new-vps-setup ~/.claude/skills/new-vps-setup
 ```
 
 ## Adding new assets
